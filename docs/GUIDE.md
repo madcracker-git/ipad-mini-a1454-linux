@@ -53,14 +53,31 @@ Press **Home** once when the screen goes dark. The first start here took about a
 
 On the iPad: `wifi scan`, `wifi connect "NAME" "PASSWORD"`, `speaker-test -t sine -l 1`.
 
-## 4. Desktop (optional)
+## 4. A desktop (optional)
+
+Linux must be running on the iPad. Both desktops can be installed next to each other. Start one at a time.
+
+### Debian 13: more apps, Wi-Fi menu, browser, tools to build apps
+
+```bash
+scripts/setup-debian.sh Asia/Kolkata   # once, about 10 minutes; use your own time zone
+scripts/debian-on.sh                   # every time
+```
+
+- Tap = click. The keyboard button is next to the clock, the Wi-Fi menu is the network icon.
+- The globe opens NetSurf. It is light and good for reading, not for sites like YouTube.
+- More apps: `apt update`, then `apt install NAME`.
+- The example apps are in `/root/apps`.
+- Everything runs as root and there is no password. Do not use it for anything private.
+
+### Alpine: smaller
 
 ```bash
 scripts/setup-desktop.sh    # once, about 340 packages
 scripts/desktop-on.sh       # every time
 ```
 
-The desktop lives in the Ubuntu machine and reaches the iPad over the cable. The iPad's own storage is not used.
+Both desktops live in the Ubuntu machine and reach the iPad over the cable. The iPad's own storage is not used.
 
 ## If it does not work
 
@@ -71,4 +88,6 @@ The desktop lives in the Ubuntu machine and reaches the iPad over the cable. The
 | `no matching host key type` | The iPad's OpenSSH is old. Add `-o HostKeyAlgorithms=+ssh-rsa`. |
 | `requested symbols missing` while building | The Linux source was copied without its `.git` folder, so the patches changed nothing. |
 | Linux starts but the machine has no network to it | `linux-modules-extra` is missing in the machine. |
+| The network icon has a red X on Debian | The Wi-Fi service did not start, or you have not joined a network yet. `nmcli device` in the terminal should list `wlan0`. |
+| The clock is wrong | It ran slow here. `debian-on.sh` sets it from the PC at every start. |
 | Screen dark for more than 3 minutes | Hold Power + Home for 10 seconds. Never accept a restore in iTunes. |

@@ -19,3 +19,4 @@ device.env
 start-files/
 serial.log
 known_hosts*
+__pycache__/
