@@ -1,0 +1,21 @@
+# Never publish: keys, Apple files, per-device data, build results
+*.pem
+id_*
+*ipad_linux*
+*.ipsw
+*.dfu
+*.mtprops
+*.hcd
+*.trx
+*.fw
+iBSS*
+iBEC*
+mtcal.bin
+kloader
+*.vmdk
+*.vmx
+*.ova
+device.env
+start-files/
+serial.log
+known_hosts*

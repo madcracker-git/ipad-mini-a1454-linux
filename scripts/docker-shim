@@ -1,0 +1,17 @@
+#!/bin/bash
+# Already inside the build container: run what the project asks docker for, right here.
+case "$1" in
+  info|build) exit 0 ;;
+  image) [ "$2" = inspect ] && sha256sum /cascadia/Dockerfile | cut -c1-16; exit 0 ;;
+  run) shift
+    while [ $# -gt 0 ]; do case "$1" in
+      --rm) shift ;;
+      --user|-w) shift 2 ;;
+      -e) export "$2"; shift 2 ;;
+      -v) shift 2 ;;
+      cascadia-build) shift; break ;;
+      *) echo "docker-shim: unexpected $1" >&2; exit 2 ;;
+    esac; done
+    cd /cascadia && exec "$@" ;;
+  *) echo "docker-shim: unexpected $*" >&2; exit 2 ;;
+esac
