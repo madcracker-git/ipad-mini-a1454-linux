@@ -3,11 +3,11 @@
 A 2012 iPad that Apple stopped updating in 2019, running **Linux 6.12 with a touch desktop**. It is started from a **Windows PC**, and iOS stays on the iPad.
 
 <p align="center">
-  <img src="docs/images/debian-app.png" width="32%" alt="Debian desktop on the iPad with a small Python app showing the time, battery and memory">
+  <img src="docs/images/desk-screen.png" width="32%" alt="Desk screen app on the iPad: a large clock, the weather and a to-do list">
   <img src="docs/images/debian-browser.png" width="32%" alt="NetSurf browser on the iPad showing the Wikipedia page about the iPad Mini">
   <img src="docs/images/first-start.jpg" width="28.4%" alt="Photo of the iPad after its first Linux start">
 </p>
-<p align="center"><em>Left: a small Python app on Debian 13. Middle: Wikipedia in the NetSurf browser. Both are screenshots taken on the iPad. Right: photo of the first start, 26 December 2026.</em></p>
+<p align="center"><em>Left: the desk screen app on Debian 13, with a test city and test list. Middle: Wikipedia in the NetSurf browser. Both are screenshots taken on the iPad. Right: photo of the first start, 26 December 2026.</em></p>
 
 ## What this project is
 
@@ -58,12 +58,14 @@ Linux runs in memory only. Holding Power + Home for 10 seconds brings iOS back.
 
 ## Build your own apps
 
-Debian brings Python, GCC, GTK, Git and two editors, Thonny and Geany. Two small examples are in [`apps/`](apps):
+Debian brings Python, GCC, GTK, Git and two editors, Thonny and Geany. Three apps are in [`apps/`](apps):
 
+- [`desk.py`](apps/desk.py): **a desk screen** with a clock, the weather for your city and a to-do list, made for touch. It uses under 1% of the processor and about 26 MB of memory.
 - [`hello.py`](apps/hello.py): clock, battery, memory and a button to tap, in Python
 - [`hello.c`](apps/hello.c): a window with a button, in C
 
 ```bash
+python3 desk.py
 python3 hello.py
 gcc hello.c -o hello-c $(pkg-config --cflags --libs gtk+-3.0) && ./hello-c
 ```
@@ -71,11 +73,11 @@ gcc hello.c -o hello-c $(pkg-config --cflags --libs gtk+-3.0) && ./hello-c
 ## More pictures
 
 <p align="center">
-  <img src="docs/images/debian-desktop.png" width="32%" alt="Empty Debian 13 XFCE desktop">
+  <img src="docs/images/debian-app.png" width="32%" alt="Debian 13 desktop with a small Python app showing the time, battery and memory">
   <img src="docs/images/desktop-terminal.png" width="32%" alt="Alpine XFCE desktop with a terminal showing Apple iPad mini (iPad2,6)">
   <img src="docs/images/text-system.png" width="32%" alt="Alpine Linux text system with the on-screen keyboard">
 </p>
-<p align="center"><em>Debian desktop, Alpine desktop, and the text system Linux starts with.</em></p>
+<p align="center"><em>Debian desktop with the first example app, Alpine desktop, and the text system Linux starts with.</em></p>
 
 ## Risks
 

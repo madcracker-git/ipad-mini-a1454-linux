@@ -67,7 +67,7 @@ scripts/debian-on.sh                   # every time
 - Tap = click. The keyboard button is next to the clock, the Wi-Fi menu is the network icon.
 - The globe opens NetSurf. It is light and good for reading, not for sites like YouTube.
 - More apps: `apt update`, then `apt install NAME`.
-- The example apps are in `/root/apps`.
+- The apps are in `/root/apps`. **Desk screen** also has an icon on the desktop. Tap the city to choose yours: only the city is sent to [Open-Meteo](https://open-meteo.com), a free weather service.
 - Everything runs as root and there is no password. Do not use it for anything private.
 
 ### Alpine: smaller
@@ -89,5 +89,5 @@ Both desktops live in the Ubuntu machine and reach the iPad over the cable. The 
 | `requested symbols missing` while building | The Linux source was copied without its `.git` folder, so the patches changed nothing. |
 | Linux starts but the machine has no network to it | `linux-modules-extra` is missing in the machine. |
 | The network icon has a red X on Debian | The Wi-Fi service did not start, or you have not joined a network yet. `nmcli device` in the terminal should list `wlan0`. |
-| The clock is wrong | It ran slow here. `debian-on.sh` sets it from the PC at every start. |
+| The clock is wrong | Linux starts with the time it was built at. `debian-on.sh` sets it from the PC. |
 | Screen dark for more than 3 minutes | Hold Power + Home for 10 seconds. Never accept a restore in iTunes. |
